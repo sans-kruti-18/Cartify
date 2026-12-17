@@ -1,5 +1,6 @@
 package com.ecommerce.project.service;
 
+import com.ecommerce.project.exceptions.ResourceNotFoundException;
 import com.ecommerce.project.model.Category;
 import com.ecommerce.project.repositories.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +31,7 @@ public class CategoryServiceImpl implements CategoryService{
     @Override
     public String deleteCategory(Long categoryId) {
         Category category= categoryRepository.findById(categoryId)
-                .orElseThrow(() ->new ResponseStatusException(HttpStatus.NOT_FOUND, "Resource not found"));
+                .orElseThrow(() ->new ResourceNotFoundException("Category","categoryId",categoryId));
 
         categoryRepository.delete(category);
         return "Category with Category Id:" + categoryId + " deleted Successfully !!";
@@ -41,7 +42,7 @@ public class CategoryServiceImpl implements CategoryService{
         Optional<Category> savedCategoryoptional = categoryRepository.findById(categoryId);
 
         Category savedCategory = savedCategoryoptional
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Resource Not Found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category","categoryId",categoryId));
 
         savedCategory.setCategoryName(category.getCategoryName());
         return categoryRepository.save(savedCategory);
